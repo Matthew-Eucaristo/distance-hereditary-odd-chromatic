@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\chio}{\chi_o}
+\newcommand{\Ftwo}{\mathbb{F}_2}
+
+\title{The Exact Sharp Bound $\chio(G) \le 3\omega(G)$ for Distance-Hereditary Graphs}
+\author{Matthew Eucaristo}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A proper vertex coloring of a graph $G$ is an \emph{odd coloring} if every non-isolated vertex $v \in V(G)$ has a color appearing an odd number of times in its open neighborhood $N_G(v)$. Answering an open research direction posed by Hossain, Kumar, Tripathi, and Baig (\texttt{arXiv:2611.29332}, November 2026), we determine the exact sharp upper bound on the odd chromatic number $\chio(G)$ of distance-hereditary graphs in terms of the clique number $\omega(G)$:
+\begin{enumerate}
+  \item Every distance-hereditary graph $G$ satisfies $\chio(G) \le 3\omega(G)$ (and $\chio(G) = 1$ if $\omega(G) = 1$).
+  \item For every integer $\omega \ge 2$, there exists a connected distance-hereditary graph $D_\omega$ on $7\omega$ vertices with $\omega(D_\omega) = \omega$ and $\chio(D_\omega) = 3\omega$. In particular, for bipartite distance-hereditary graphs ($\omega = 2$), the sharp maximum is $\chio(G) = 6$, attained on the $14$-vertex graph $D_2$.
+\end{enumerate}
+The proof is completely elementary and constructive: we first prove that for any distance-hereditary graph $G$ and any independent set $I \subseteq V(G)$, the spanning bipartite subgraph $G[I, V(G)\setminus I]$ is distance-hereditary; we then prove via an $\Ftwo^3$ parity-vector induction on a binary $\{\oplus,\odot\}$-decomposition tree that every bipartite distance-hereditary graph $(A,B,E)$ admits a $3$-coloring of $A$ under which every non-isolated vertex of $B$ sees an odd-multiplicity color.
+\end{abstract}
+
+\section{Introduction and Definitions}
+
+All graphs considered are finite, simple, and undirected. For a vertex $v \in V(G)$, $N_G(v)$ denotes its open neighborhood and $N_G[v] = N_G(v) \cup \{v\}$ its closed neighborhood. A graph $G$ is \emph{distance-hereditary} if for every connected induced subgraph $H$ of $G$ and every pair of vertices $u,v \in V(H)$, we have $\mathrm{dist}_H(u,v) = \mathrm{dist}_G(u,v)$.
+
+We use the classical constructive characterization of Bandelt and Mulder (1986): a connected graph $G$ is distance-hereditary if and only if it can be built from $K_1$ by a sequence of three single-vertex operations:
+\begin{itemize}
+  \item \emph{pendant addition}: add a vertex $v$ with $N(v) = \{u\}$ for some existing vertex $u$;
+  \item \emph{false-twin addition}: add a vertex $v$ non-adjacent to $u$ with $N(v) = N(u)$;
+  \item \emph{true-twin addition}: add a vertex $v$ adjacent to $u$ with $N[v] = N[u]$.
+\end{itemize}
+Equivalently, every connected distance-hereditary graph on at least two vertices contains a vertex $v$ that is a pendant vertex, a false twin of another vertex $u$, or a true twin of another vertex $u$. Moreover, distance-hereditary graphs are perfect (being a subclass of parity graphs), so $\chi(G) = \omega(G)$ for every distance-hereditary graph $G$.
+
+A proper $k$-coloring $c : V(G) \to \{1,\dots,k\}$ is an \emph{odd $k$-coloring} if for every non-isolated vertex $v \in V(G)$, some color appears an odd number of times in $N_G(v)$. The minimum such $k$ is the \emph{odd chromatic number} $\chio(G)$.
+
+\section{Binary Decomposition of Bipartite Distance-Hereditary Graphs}
+
+A \emph{twin-set pair} $(G, T)$ consists of a graph $G$ and a nonempty subset $T \subseteq V(G)$. Given two vertex-disjoint pairs $(G_1, T_1)$ and $(G_2, T_2)$, define two binary operations:
+\begin{align*}
+  (G_1, T_1) \oplus (G_2, T_2) &:= (G_1 \sqcup G_2,\; T_1 \cup T_2) && \text{(disjoint union)}, \\
+  (G_1, T_1) \odot (G_2, T_2) &:= \bigl(G_1 \sqcup G_2 + (T_1 \times T_2),\; T_1\bigr) && \text{(one-sided join keeping $T_1$)}.
+\end{align*}
+Here $G_1 \sqcup G_2 + (T_1 \times T_2)$ adds all edges between $T_1$ and $T_2$.
+
+\begin{lemma}\label{lem:bip-tree}
+Let $G = (A, B, E)$ be a connected bipartite distance-hereditary graph with bipartition $(A, B)$. Then there exists a binary expression tree $\mathcal{T}$ built from single-vertex leaves $(\{v\}, \{v\})$ using only $\oplus$ and $\odot$ that evaluates to $(G, T)$ for some nonempty $T \subseteq V(G)$, such that at every node $x$ of $\mathcal{T}$ with evaluated pair $(G_x, T_x)$, the twin set $T_x$ lies entirely inside one bipartition class (either $T_x \subseteq A$ or $T_x \subseteq B$).
+\end{lemma}
+
+\begin{proof}
+We induct on $|V(G)|$. If $|V(G)| = 1$, a single leaf suffices. Now suppose $|V(G)| \ge 2$. Since $G$ is connected and distance-hereditary, $G$ has a vertex $v$ that is a pendant, false twin, or true twin of some vertex $u \in V(G) \setminus \{v\}$.
+If $u$ and $v$ were true twins and $|V(G)| \ge 3$, then by connectivity $u$ and $v$ would share a common neighbor $w$, forming a triangle $uvw$, contradicting bipartiteness; if $|V(G)| = 2$, then $v$ is already a pendant of $u$. Thus $G$ has a vertex $v$ that is either a pendant of $u$ or a false twin of $u$.
+
+Note that $G - v$ is connected, bipartite (with bipartition $(A\setminus\{v\}, B\setminus\{v\})$), and distance-hereditary. By induction, $G - v$ admits a tree $\mathcal{T}'$ with the stated properties whose leaves correspond bijectively to $V(G) \setminus \{v\}$.
+\begin{itemize}
+  \item If $v$ is a pendant of $u$, then $u$ and $v$ lie in opposite classes of $(A, B)$. Replace the leaf $u$ in $\mathcal{T}'$ by $(\{u\},\{u\}) \odot (\{v\},\{v\})$, which adds the edge $uv$ and retains twin set $\{u\}$ (in the same bipartition class as $u$). Because the twin set exported to the parent of $u$ is unchanged, $v$ receives no further edges from any ancestor, so the resulting tree evaluates to $G$.
+  \item If $v$ is a false twin of $u$, then since $G$ is connected and $|V(G)| \ge 2$, $N_G(u) = N_G(v) \neq \emptyset$, so $u$ and $v$ lie in the same class of $(A, B)$. Replace the leaf $u$ in $\mathcal{T}'$ by $(\{u\},\{u\}) \oplus (\{v\},\{v\})$, which exports twin set $\{u, v\}$ (still contained in that same class). Every ancestor $\odot$-operation connecting $u$ to another set now connects both $u$ and $v$ identically, with $uv \notin E$, so the resulting tree evaluates to $G$.
+\end{itemize}
+In both cases every node's twin set stays contained in $A$ or in $B$.
+\end{proof}
+
+\section{One-Sided $3$-Coloring of Bipartite Distance-Hereditary Graphs}
+
+For a $3$-coloring $c : A \to \{1,2,3\}$ of $A$ and any subset $S \subseteq A$, define its parity vector
+\[
+  p(c, S) := \bigl(|c^{-1}(1) \cap S| \bmod 2,\; |c^{-1}(2) \cap S| \bmod 2,\; |c^{-1}(3) \cap S| \bmod 2\bigr) \in \Ftwo^3.
+\]
+Let $O_1 := \{e_1, e_2, e_3\} \subset \Ftwo^3$ be the three weight-$1$ vectors and $E_2 := \{e_1+e_2, e_1+e_3, e_2+e_3\} \subset \Ftwo^3$ be the three weight-$2$ vectors. Notice that $O_1$ and $E_2$ are disjoint subsets of $\Ftwo^3 \setminus \{0\}$, each of size $3$, and they satisfy:
+\begin{align}
+  O_1 + O_1 \supseteq E_2, \qquad O_1 + E_2 \supseteq O_1, \qquad E_2 + E_2 \supseteq E_2. \label{eq:sumsets}
+\end{align}
+Indeed, for distinct $i,j,k \in \{1,2,3\}$: $e_i + e_j \in O_1 + O_1$; $e_i = e_j + (e_i + e_j) \in O_1 + E_2$; and $e_i + e_j = (e_i + e_k) + (e_j + e_k) \in E_2 + E_2$.
+
+\begin{theorem}\label{thm:one-sided}
+Let $G = (A, B, E)$ be a bipartite distance-hereditary graph. Then there exists a $3$-coloring $c : A \to \{1,2,3\}$ such that every non-isolated vertex $b \in B$ satisfies $p(c, N_G(b)) \neq 0$.
+\end{theorem}
+
+\begin{proof}
+It suffices to prove the theorem on each connected component of $G$, so assume $G$ is connected. Let $\mathcal{T}$ be a binary $\{\oplus,\odot\}$-tree for $G$ given by Lemma~\ref{lem:bip-tree}. Call a node $x$ of $\mathcal{T}$ with evaluated pair $(G_x, T_x)$ \emph{Type~$A$} if $T_x \subseteq A$, and \emph{Type~$B$} if $T_x \subseteq B$. For any Type~$A$ node, let
+\[
+  \mathcal{P}(x) := \begin{cases} O_1 & \text{if } |T_x| \text{ is odd}, \\ E_2 & \text{if } |T_x| \text{ is even}. \end{cases}
+\]
+We prove by structural induction on $\mathcal{T}$ that every node $x$ satisfies:
+\begin{itemize}
+  \item[\textbf{(I$_A$)}] If $x$ is Type~$A$, then for every $v \in \mathcal{P}(x)$, there exists a $3$-coloring $c : A(G_x) \to \{1,2,3\}$ such that every non-isolated $b \in B(G_x)$ has $p(c, N_{G_x}(b)) \neq 0$ and $p(c, T_x) = v$.
+  \item[\textbf{(I$_B$)}] If $x$ is Type~$B$, then for every $v \in \Ftwo^3 \setminus \{0\}$, there exists a $3$-coloring $c : A(G_x) \to \{1,2,3\}$ such that every non-isolated $b \in B(G_x) \setminus T_x$ has $p(c, N_{G_x}(b)) \neq 0$ and every $b \in T_x$ has $p(c, N_{G_x}(b)) \neq v$. Moreover, there exists such a $3$-coloring $c_0$ (for $v = 0$) in which every non-isolated $b \in B(G_x)$ (including those in $T_x$) has $p(c_0, N_{G_x}(b)) \neq 0$.
+\end{itemize}
+
+\textbf{Base cases (leaves).} If $x$ is a Type~$A$ leaf $(\{a\},\{a\})$, then $|T_x| = 1$, $\mathcal{P}(x) = O_1$, and setting $c(a) = i$ yields $p(c, T_x) = e_i$. If $x$ is a Type~$B$ leaf $(\{b\},\{b\})$, then $A(G_x) = \emptyset$, $b$ is isolated, and $p(c, N_{G_x}(b)) = 0 \neq v$ for every $v \in \Ftwo^3 \setminus \{0\}$, while $v = 0$ holds vacuously since $b$ is isolated.
+
+\textbf{Union $x = x_1 \oplus x_2$.}
+If $x$ is Type~$A$, then $x_1, x_2$ are Type~$A$, $|T_x| = |T_{x_1}| + |T_{x_2}|$, and by~\eqref{eq:sumsets} every $v \in \mathcal{P}(x)$ can be written as $v = v_1 + v_2$ with $v_1 \in \mathcal{P}(x_1)$ and $v_2 \in \mathcal{P}(x_2)$. Combining the inductive colorings $c_1, c_2$ on the disjoint graphs $G_{x_1}, G_{x_2}$ gives $p(c, T_x) = v_1 + v_2 = v$ and preserves all vertices of $B(G_x)$.
+If $x$ is Type~$B$, then $x_1, x_2$ are Type~$B$; combining the inductive colorings for the same $v \in \Ftwo^3 \setminus \{0\}$ (respectively $v = 0$) immediately satisfies \textbf{(I$_B$)}.
+
+\textbf{Join $x = x_1 \odot x_2$ with $x$ of Type~$A$.}
+Then $x_1$ is Type~$A$, $x_2$ is Type~$B$, and $T_x = T_{x_1}$. Given any $v \in \mathcal{P}(x) = \mathcal{P}(x_1)$, note that $v \neq 0$. By \textbf{(I$_A$)} on $x_1$, choose $c_1$ with $p(c_1, T_{x_1}) = v$. By \textbf{(I$_B$)} on $x_2$, choose $c_2$ avoiding $v$ on $T_{x_2}$. Combine $c = c_1 \cup c_2$. Every $b \in T_{x_2}$ gains neighborhood $T_{x_1}$, so its new parity vector is $p(c_2, N_{G_{x_2}}(b)) + v \neq 0$ (since $p(c_2, N_{G_{x_2}}(b)) \neq v$). All other vertices in $B(G_x)$ keep their neighborhoods, and $p(c, T_x) = p(c_1, T_{x_1}) = v$.
+
+\textbf{Join $x = x_1 \odot x_2$ with $x$ of Type~$B$.}
+Then $x_1$ is Type~$B$, $x_2$ is Type~$A$, and $T_x = T_{x_1}$. Given any $v \in \Ftwo^3$ (either $v \neq 0$ or $v = 0$), since $|\mathcal{P}(x_2)| = 3 \ge 2$, we can pick $w \in \mathcal{P}(x_2)$ with $w \neq v$. Then $u := v + w \in \Ftwo^3 \setminus \{0\}$. By \textbf{(I$_A$)} on $x_2$, choose $c_2$ with $p(c_2, T_{x_2}) = w$. By \textbf{(I$_B$)} on $x_1$, choose $c_1$ avoiding $u$ on $T_{x_1}$. Combine $c = c_1 \cup c_2$. Every $b \in T_{x_1}$ gains neighborhood $T_{x_2}$, so its new parity vector is $p(c_1, N_{G_{x_1}}(b)) + w \neq u + w = v$. When $v = 0$, this guarantees $p(c, N_{G_x}(b)) \neq 0$ for every $b \in T_x$ (and hence every non-isolated $b \in B(G_x)$).
+
+Applying \textbf{(I$_A$)} or the $v = 0$ clause of \textbf{(I$_B$)} at the root of $\mathcal{T}$ completes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:bip-6}
+Every bipartite distance-hereditary graph $G = (A, B, E)$ satisfies $\chio(G) \le 6$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:one-sided} to $(A, B, E)$ with colors $\{1,2,3\}$ on $A$, and symmetrically to $(B, A, E)$ with colors $\{4,5,6\}$ on $B$.
+\end{proof}
+
+\section{Extension to All Distance-Hereditary Graphs and Sharpness}
+
+\begin{theorem}\label{thm:indep-bip}
+Let $G$ be a distance-hereditary graph and let $I \subseteq V(G)$ be an independent set. Let $G_I$ be the spanning bipartite subgraph of $G$ with bipartition $(I, V(G)\setminus I)$ containing exactly the edges of $G$ with one endpoint in $I$. Then every connected component of $G_I$ is a bipartite distance-hereditary graph.
+\end{theorem}
+
+\begin{proof}
+We induct on $|V(G)|$. If $|V(G)| \le 1$, the claim is trivial; if $G$ is disconnected, apply induction to each connected component. Suppose $G$ is connected with $|V(G)| \ge 2$. By Bandelt--Mulder, $G$ contains a vertex $v$ that is a pendant, false twin, or true twin of some vertex $u \in V(G) \setminus \{v\}$.
+\begin{enumerate}
+  \item \emph{$v$ is a pendant of $u$ in $G$.} By induction on $G - v$, every component of $(G - v)_{I \setminus \{v\}} = G_I - v$ is bipartite distance-hereditary. In $G_I$, either $v$ has degree $1$ (if exactly one of $u, v$ lies in $I$, so $v$ is a pendant of $u$ in $G_I$) or $v$ is isolated (if $u, v \notin I$; note $u, v$ cannot both lie in $I$ since $uv \in E(G)$). Adding a pendant or isolated vertex preserves the property.
+  \item \emph{$u$ and $v$ are false twins in $G$ ($N_G(u) = N_G(v)$, $uv \notin E(G)$).}
+  If $u, v$ both lie in $I$ or both lie outside $I$, then $N_{G_I}(v) = N_{G_I}(u)$, so $G_I$ is obtained from $G_I - v = (G - v)_{I \setminus \{v\}}$ by adding a false twin of $u$ (or an isolated vertex).
+  Otherwise, by symmetry between the false twins $u$ and $v$, assume $v \in I$ and $u \notin I$. Since $I$ is independent, $N_G(u) \cap I = N_G(v) \cap I = \emptyset$, so $u$ is isolated in $G_I$. Thus $G_I = (G - u)_I \sqcup \{u\}$, and the claim follows by induction on $G - u$.
+  \item \emph{$u$ and $v$ are true twins in $G$ ($N_G[u] = N_G[v]$, $uv \in E(G)$).}
+  Since $I$ is independent and $uv \in E(G)$, at most one of $u, v$ lies in $I$.
+  If $u, v \notin I$, then $N_{G_I}(v) = N_G(v) \cap I = N_G(u) \cap I = N_{G_I}(u)$, so $v$ is a false twin of $u$ (or isolated) in $G_I$, and we apply induction to $G - v$.
+  Otherwise, by symmetry between the true twins $u$ and $v$, assume $v \in I$ and $u \notin I$. Because $I$ is independent and $N_G[u] = N_G[v]$, we have $N_{G_I}(u) = N_G(u) \cap I = \{v\}$. Hence $u$ is a pendant of $v$ in $G_I$, and the claim follows by induction on $G - u$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+Every distance-hereditary graph $G$ satisfies $\chio(G) \le 3\omega(G)$ (with $\chio(G) = 1$ when $\omega(G) = 1$). Moreover, this bound is sharp for every integer $\omega \ge 2$: there exists a connected distance-hereditary graph $D_\omega$ on $7\omega$ vertices with $\omega(D_\omega) = \omega$ and $\chio(D_\omega) = 3\omega$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Upper bound.} If $\omega(G) = 1$, then $G$ is edgeless and $\chio(G) = 1$. Assume $\omega := \omega(G) \ge 2$. Since distance-hereditary graphs are perfect, $G$ admits a proper $\omega$-coloring with color classes $V(G) = V_1 \sqcup V_2 \sqcup \dots \sqcup V_\omega$, where each $V_j$ is an independent set. For each $j \in \{1,\dots,\omega\}$, Theorem~\ref{thm:indep-bip} implies that every component of $G_{V_j}$ is bipartite distance-hereditary, so by Theorem~\ref{thm:one-sided} there is a $3$-coloring $c_j : V_j \to \{(j,1), (j,2), (j,3)\}$ such that every vertex $v \in V(G) \setminus V_j$ having at least one neighbor in $V_j$ sees some color of $\{(j,1),(j,2),(j,3)\}$ an odd number of times in $N_G(v) \cap V_j$.
+
+Define $c : V(G) \to \{1,\dots,\omega\} \times \{1,2,3\}$ by $c(v) = c_j(v)$ for $v \in V_j$. Because the palettes for different $j$ are pairwise disjoint and each $V_j$ is independent, $c$ is a proper $3\omega$-coloring. For any non-isolated vertex $v \in V_i$, pick any neighbor $u \in N_G(v)$; then $u \in V_j$ for some $j \neq i$, so $v$ is non-isolated in $G_{V_j}$, and hence some color of $\{(j,1),(j,2),(j,3)\}$ appears an odd number of times in $N_G(v) \cap V_j$ — and therefore that exact same odd number of times in $N_G(v)$. Thus $c$ is an odd $3\omega$-coloring of $G$.
+
+\textbf{Sharpness ($\chio(D_\omega) = 3\omega$ for all $\omega \ge 2$).}
+First define the $7$-vertex bipartite distance-hereditary gadget $(H_3, T_3)$ with $T_3 = \{a_1, a_2, a_3, a_4\}$, internal vertices $\{w_1, w_2, x\}$, and edges
+\[
+  w_1 a_1,\; w_1 a_2,\; w_2 a_3,\; w_2 a_4,\; x a_1,\; x a_2,\; x a_3,\; x a_4.
+\]
+Observe that $(H_3, T_3)$ is constructed from single vertices by
+\[
+  (H_3, T_3) = \Bigl(\bigl((\{a_1\}\oplus\{a_2\}) \odot \{w_1\}\bigr) \oplus \bigl((\{a_3\}\oplus\{a_4\}) \odot \{w_2\}\bigr)\Bigr) \odot \{x\},
+\]
+so $H_3$ is bipartite distance-hereditary and $T_3$ is an independent twin set of size $4$.
+
+\emph{Claim:} In any odd coloring $c$ of any graph $G$ containing $H_3$ as an induced subgraph with $N_G(w_1) = \{a_1, a_2\}$, $N_G(w_2) = \{a_3, a_4\}$, and $N_G(x) = \{a_1, a_2, a_3, a_4\}$, we have $|c(T_3)| \ge 3$.
+
+\emph{Proof of Claim:} Since $\deg_G(w_1) = 2$ and $w_1$ is odd-satisfied, $c(a_1) \neq c(a_2)$. Similarly, since $\deg_G(w_2) = 2$, $c(a_3) \neq c(a_4)$. If $|c(T_3)| \le 2$, then $\{c(a_1), c(a_2)\} = \{c(a_3), c(a_4)\}$, so each of the two colors appears exactly twice (even) in $N_G(x) = \{a_1, a_2, a_3, a_4\}$, contradicting the odd condition at $x$. Hence $|c(T_3)| \ge 3$.
+
+Now, for any integer $\omega \ge 2$, let $(H_3^{(1)}, T_3^{(1)}), \dots, (H_3^{(\omega)}, T_3^{(\omega)})$ be $\omega$ vertex-disjoint copies of $(H_3, T_3)$, and let $D_\omega$ be the $7\omega$-vertex graph obtained by adding all edges between $T_3^{(i)}$ and $T_3^{(j)}$ for every $1 \le i < j \le \omega$.
+\begin{itemize}
+  \item \emph{Distance-hereditary:} Starting from the clique $K_\omega = \{u_1,\dots,u_\omega\}$ (built by $\omega - 1$ true-twin additions from $K_1$), we replace each vertex $u_i$ in turn by $(H_3^{(i)}, T_3^{(i)})$: first add a pendant $x^{(i)}$ to $u_i$; then replace $u_i$ by a false twin $v_i$; attach a pendant $w_1^{(i)}$ to $u_i$ and a pendant $w_2^{(i)}$ to $v_i$; finally add a false twin $a_2^{(i)}$ to $u_i$ (relabeled $a_1^{(i)}$) and a false twin $a_4^{(i)}$ to $v_i$ (relabeled $a_3^{(i)}$). Every step is a pendant, false-twin, or true-twin addition, so $D_\omega$ is connected and distance-hereditary.
+  \item \emph{Clique number $\omega(D_\omega) = \omega$:} Picking one vertex from each $T_3^{(i)}$ gives a clique of size $\omega$. Conversely, no internal vertex $w_1^{(i)}, w_2^{(i)}, x^{(i)}$ has edges outside $H_3^{(i)}$ (which is bipartite, so $\omega(H_3^{(i)}) = 2 \le \omega$), and each $T_3^{(i)}$ is an independent set, so any clique intersecting $\bigcup_i T_3^{(i)}$ has at most one vertex per $T_3^{(i)}$, hence size at most $\omega$.
+  \item \emph{Odd chromatic number $\chio(D_\omega) = 3\omega$:} In any odd coloring $c$ of $D_\omega$, the Claim gives $|c(T_3^{(i)})| \ge 3$ for every $i \in \{1,\dots,\omega\}$. Because every vertex of $T_3^{(i)}$ is adjacent to every vertex of $T_3^{(j)}$ for $i \neq j$, the sets $c(T_3^{(1)}), \dots, c(T_3^{(\omega)})$ are pairwise disjoint. Therefore
+  \[
+    \chio(D_\omega) \ge \sum_{i=1}^{\omega} |c(T_3^{(i)})| \ge 3\omega.
+  \]
+  Combined with the upper bound $\chio(D_\omega) \le 3\omega(D_\omega) = 3\omega$, we conclude $\chio(D_\omega) = 3\omega$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{remark}[What Remains Open]
+Two natural related questions remain open: (1) whether the proper conflict-free chromatic number $\chi_{\mathrm{pcf}}(G)$ of distance-hereditary graphs also satisfies $\chi_{\mathrm{pcf}}(G) \le 3\omega(G)$, and (2) determining the sharp upper bound on $\chio(G)$ for general chordal graphs in terms of $\omega(G)$ (between $\omega(G) + 1$ and $2\omega(G) - 1$).
+\end{remark}
+
+\end{document}
